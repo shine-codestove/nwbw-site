@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Follow a GPX Race Course on Apple Watch - NWBW</title>
+    <meta name="description" content="Step by step: get the official race GPX, import it on iPhone, add checkpoints and cutoffs, send it to Apple Watch, and follow the course on race day.">
+    <link rel="canonical" href="https://shine-codestove.github.io/nwbw-site/en/guides/gpx-to-apple-watch.html">
+    <link rel="alternate" hreflang="ko" href="https://shine-codestove.github.io/nwbw-site/guides/gpx-to-apple-watch.html">
+    <link rel="alternate" hreflang="en" href="https://shine-codestove.github.io/nwbw-site/en/guides/gpx-to-apple-watch.html">
+    <link rel="alternate" hreflang="x-default" href="https://shine-codestove.github.io/nwbw-site/guides/gpx-to-apple-watch.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NWBW">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How to Follow a GPX Race Course on Apple Watch - NWBW">
+    <meta property="og:description" content="Step by step: get the official race GPX, import it on iPhone, add checkpoints and cutoffs, send it to Apple Watch, and follow the course on race day.">
+    <meta property="og:url" content="https://shine-codestove.github.io/nwbw-site/en/guides/gpx-to-apple-watch.html">
+    <meta property="og:image" content="https://shine-codestove.github.io/nwbw-site/assets/NWBW_logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../../assets/NWBW_logo.png">
+    <link rel="apple-touch-icon" href="../../assets/NWBW_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to follow a GPX race course on Apple Watch with NWBW",
+  "description": "Get the official race GPX, import it into NWBW on iPhone, add checkpoints and cutoffs, send it to Apple Watch, and start the run.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iPhone"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Apple Watch"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "NWBW app"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Get the official GPX file",
+      "text": "Download the course GPX from the race's own website, usually on the course or route page. Courses change from year to year, so make sure it is the current edition's track and not an old file someone re-uploaded. Save it to the Files app, or keep it in Mail or Safari downloads."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Import it on your iPhone",
+      "text": "Tap the GPX file and choose Open in NWBW (or use the Share button). The course appears in the Courses tab with a satellite map, the elevation profile, total gain, and the steepest grade, so you can check that the file is complete before race day."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Add the race checkpoints and cutoffs",
+      "text": "Open Course Details → Race CPs and enter each CP's name, distance from the start, whether it is an aid station, and its cutoff (time since the start), copied from the race's published checkpoint table. If the GPX already contains waypoints (<wpt>), NWBW uses them as CPs automatically and you only add the cutoffs."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Send the course to your Apple Watch",
+      "text": "From the course, send it to your Watch. The course card shows when it is saved there. Courses up to 30 km are free to send; a longer course (most ultras) needs NWBW Pro, a one-time purchase."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Start the race on your Watch",
+      "text": "Open NWBW on your Apple Watch, pick the course, check the Start Run screen (profile, total gain, steepest grade) and tap Start Run. Wait outdoors for about 30 seconds first so GPS settles. Once the course is on the Watch, you can run without your iPhone."
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need my iPhone during the race?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Once a course is synced, NWBW runs and navigates on Apple Watch alone, and GPS, heart rate, and distance are recorded on the Watch. If you carry your iPhone, Companion Mode uses the iPhone's GPS to save Watch battery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is NWBW free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Importing GPX files, map and elevation analysis, checkpoint editing, and sending courses up to 30 km to your Watch are free. Sending a course longer than 30 km to your Watch needs NWBW Pro, a one-time purchase ($6.99 in the US, not a subscription)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My GPX has no checkpoints. What do I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add them by hand in Course Details → Race CPs, using the distances and cutoffs from the race's official checkpoint table. If the file has waypoints, NWBW turns them into CPs automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my Watch battery last a 100-mile race?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Probably not on its own. On Apple Watch Ultra, expect about 8–10 hours of continuous use; Companion Mode can save 30–40% of Watch battery. NWBW warns you at 20% and 10% and if the battery may not last to the finish, and switches to battery-saver GPS at 10%. For long races, plan when you will charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I go off course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NWBW alerts you with haptics and voice when you leave the route, and the Navigation screen points you back. For well-marked races, choose Settings → Running → Guidance level → Minimal so you only hear one alert when you are clearly off course."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://shine-codestove.github.io/nwbw-site/en/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://shine-codestove.github.io/nwbw-site/en/guides/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GPX to Apple Watch"
+    }
+  ]
+}
+    </script>
+    <style>
+        :root {
+            --primary: #FF5722;
+            --primary-dark: #E64A19;
+            --dark: #1A1A1A;
+            --darker: #0D0D0D;
+            --light: #FAFAFA;
+            --gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 87, 34, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--light);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .lang-switch a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .lang-switch a:hover {
+            color: var(--light);
+        }
+
+        .lang-switch a.active {
+            color: var(--primary);
+        }
+
+        .lang-switch .sep {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            padding-bottom: 80px;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .content .breadcrumb {
+            display: block;
+        }
+
+        .content .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+        .content .breadcrumb a:hover {
+            color: var(--light);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        .content a {
+            color: var(--primary);
+        }
+
+        .content ul, .content ol {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .content li {
+            margin-bottom: 8px;
+        }
+
+        /* Fact table */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .fact {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+
+        .fact .label {
+            display: block;
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .fact .value {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--light);
+            line-height: 1.4;
+        }
+
+        .fact .value small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        sup a {
+            font-size: 0.7rem;
+            text-decoration: none;
+            margin-left: 2px;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Steps */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            padding-left: 0 !important;
+        }
+
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 20px 20px 20px 68px;
+            margin-bottom: 12px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .steps li strong {
+            color: var(--light);
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(255, 87, 34, 0.08);
+            border: 1px solid rgba(255, 87, 34, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        a.card {
+            transition: all 0.3s ease;
+        }
+
+        a.card:hover {
+            background: rgba(255, 87, 34, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: var(--light);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            margin-bottom: 0;
+        }
+
+        .card .meta {
+            display: block;
+            color: var(--gray);
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+        }
+
+        /* Screenshots */
+        .shots {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0 8px;
+        }
+
+        .shots figure {
+            width: 150px;
+            text-align: center;
+        }
+
+        .shots img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .shots figcaption {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item h3 {
+            color: var(--light);
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta-box {
+            margin-top: 48px;
+            background: rgba(255, 87, 34, 0.1);
+            border: 1px solid rgba(255, 87, 34, 0.25);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .content a.btn-primary,
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .content a.btn-secondary,
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .sources {
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        .sources li {
+            color: var(--gray);
+        }
+
+        .disclaimer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--light);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            .steps li {
+                padding: 18px 16px 18px 60px;
+            }
+
+            .steps li::before {
+                left: 16px;
+            }
+
+            .cta-box {
+                padding: 24px 20px;
+            }
+
+            .shots figure {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../../en/index.html" class="logo"><img src="../../assets/NWBW_logo.png" alt="NWBW" class="logo-img">NWBW</a>
+                <div class="nav-right">
+                    <div class="nav-links">
+                        <a href="../../en/guides/index.html" class="active">Guides</a>
+                        <a href="../../en/privacy.html">Privacy Policy</a>
+                        <a href="../../en/support.html">Support</a>
+                    </div>
+                    <div class="lang-switch" aria-label="Language">
+                        <a href="../../guides/gpx-to-apple-watch.html" hreflang="ko" lang="ko">한국어</a>
+                        <span class="sep" aria-hidden="true">|</span>
+                        <a href="gpx-to-apple-watch.html" class="active" aria-current="page" lang="en">English</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">GPX to Apple Watch</span></nav>
+            <h1>How to follow a GPX race course on Apple Watch</h1>
+            <p class="subtitle">From the race website to your wrist: get the GPX, import it on iPhone, add checkpoints and cutoffs, and send it to your Watch.</p>
+
+            <p>Most trail races publish their course as a GPX file. NWBW turns that file into turn-by-turn course navigation on Apple Watch, with the race's checkpoints and cutoffs on your wrist. This guide covers the whole path from the race website to the start line.</p>
+
+            <h2>Five steps from GPX to start line</h2>
+            <ol class="steps">
+                <li><strong>Get the official GPX file.</strong> Download the course GPX from the race's own website, usually on the course or route page. Courses change from year to year, so make sure it is the current edition's track and not an old file someone re-uploaded. Save it to the Files app, or keep it in Mail or Safari downloads.</li>
+                <li><strong>Import it on your iPhone.</strong> Tap the GPX file and choose <strong>Open in NWBW</strong> (or use the Share button). The course appears in the Courses tab with a satellite map, the elevation profile, total gain, and the steepest grade, so you can check that the file is complete before race day.</li>
+                <li><strong>Add the race checkpoints and cutoffs.</strong> Open <strong>Course Details → Race CPs</strong> and enter each CP's name, distance from the start, whether it is an aid station, and its cutoff (time since the start), copied from the race's published checkpoint table. If the GPX already contains waypoints (&lt;wpt&gt;), NWBW uses them as CPs automatically and you only add the cutoffs.</li>
+                <li><strong>Send the course to your Apple Watch.</strong> From the course, send it to your Watch. The course card shows when it is saved there. Courses up to 30 km are free to send; a longer course (most ultras) needs NWBW Pro, a one-time purchase.</li>
+                <li><strong>Start the race on your Watch.</strong> Open NWBW on your Apple Watch, pick the course, check the Start Run screen (profile, total gain, steepest grade) and tap <strong>Start Run</strong>. Wait outdoors for about 30 seconds first so GPS settles. Once the course is on the Watch, you can run without your iPhone.</li>
+            </ol>
+            <div class="shots">
+                <figure><img src="../../assets/en/iphone_course_detail.png" alt="iPhone Course Details" loading="lazy" width="150"><figcaption>iPhone Course Details</figcaption></figure>
+                <figure><img src="../../assets/en/watch_courses.png" alt="Watch course list" loading="lazy" width="150"><figcaption>Watch course list</figcaption></figure>
+                <figure><img src="../../assets/en/watch_start_run.png" alt="Start Run: elevation profile and course summary" loading="lazy" width="150"><figcaption>Start Run: elevation profile and course summary</figcaption></figure>
+            </div>
+
+            <h2>The screens you'll use during the race</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Sections</h3>
+                    <p>The course split into climbs, descents, and flats: distance left, climb left, and average and max grade for the section you're on, plus what comes next. 200 m before a climb starts, a voice prompt gives its length, average grade, and gain.</p>
+                </div>
+                <div class="card">
+                    <h3>Checkpoints</h3>
+                    <p>Distance and climb to the next CP, estimated arrival, and time left to its cutoff, with voice alerts 500 m before each CP and as you pass it.</p>
+                </div>
+                <div class="card">
+                    <h3>Elevation</h3>
+                    <p>Your position on the full course profile, with the climbed and remaining parts in different colors: total gain, gain left, and current and max elevation.</p>
+                </div>
+                <div class="card">
+                    <h3>Navigation &amp; Map</h3>
+                    <p>Direction and distance to the next turn, and a map you can zoom with the Digital Crown. Leave the route and the Watch tells you with haptics and voice.</p>
+                </div>
+            </div>
+            <div class="shots">
+                <figure><img src="../../assets/en/watch_sections.png" alt="Sections: distance and climb left" loading="lazy" width="150"><figcaption>Sections: distance and climb left</figcaption></figure>
+                <figure><img src="../../assets/en/watch_checkpoints.png" alt="Checkpoints: next CP, ETA, time to cutoff" loading="lazy" width="150"><figcaption>Checkpoints: next CP, ETA, time to cutoff</figcaption></figure>
+                <figure><img src="../../assets/en/watch_elevation.png" alt="Elevation: where you are on the profile" loading="lazy" width="150"><figcaption>Elevation: where you are on the profile</figcaption></figure>
+            </div>
+
+            <h2>Before race day</h2>
+            <ul>
+                <li>Open the course on your iPhone and compare its distance and gain with the official figures. A big gap usually means an old or partial file.</li>
+                <li>Check your CP list against the official checkpoint table once more after the organizer's final race briefing; cutoffs sometimes change.</li>
+                <li>Set Settings → Running → Guidance level. Minimal suits a well-marked race; Precise announces major forks ahead on unfamiliar trails.</li>
+                <li>Turn on fuel reminders if you want a nudge to eat and drink at a fixed interval.</li>
+                <li>NWBW is a navigation aid. Follow the race's markings, rules, and mandatory gear list, and keep the organizer's map or track as your official reference.</li>
+            </ul>
+
+            <h2>Race course guides</h2>
+            <p>Course facts, where to get the official GPX, and which screens matter most for specific races are in the <a href="index.html">race course guides</a>.</p>
+
+            <h2>FAQ</h2>
+            <div class="faq-item">
+                <h3>Do I need my iPhone during the race?</h3>
+                <p>No. Once a course is synced, NWBW runs and navigates on Apple Watch alone, and GPS, heart rate, and distance are recorded on the Watch. If you carry your iPhone, Companion Mode uses the iPhone's GPS to save Watch battery.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is NWBW free?</h3>
+                <p>Importing GPX files, map and elevation analysis, checkpoint editing, and sending courses up to 30 km to your Watch are free. Sending a course longer than 30 km to your Watch needs NWBW Pro, a one-time purchase ($6.99 in the US, not a subscription).</p>
+            </div>
+            <div class="faq-item">
+                <h3>My GPX has no checkpoints. What do I do?</h3>
+                <p>Add them by hand in Course Details → Race CPs, using the distances and cutoffs from the race's official checkpoint table. If the file has waypoints, NWBW turns them into CPs automatically.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Will my Watch battery last a 100-mile race?</h3>
+                <p>Probably not on its own. On Apple Watch Ultra, expect about 8–10 hours of continuous use; Companion Mode can save 30–40% of Watch battery. NWBW warns you at 20% and 10% and if the battery may not last to the finish, and switches to battery-saver GPS at 10%. For long races, plan when you will charge.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What if I go off course?</h3>
+                <p>NWBW alerts you with haptics and voice when you leave the route, and the Navigation screen points you back. For well-marked races, choose Settings → Running → Guidance level → Minimal so you only hear one alert when you are clearly off course.</p>
+            </div>
+
+            <div class="cta-box">
+                <h2>Get NWBW for Apple Watch</h2>
+                <p>Importing GPX files, checkpoint editing, and sending courses up to 30 km to your Watch are free. Sending a course longer than 30 km to your Watch needs NWBW Pro, a one-time purchase (not a subscription).</p>
+                <a href="https://apps.apple.com/us/app/nwbw/id6758130832" class="btn btn-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> App Store</a>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="../../en/index.html">Home</a>
+                <a href="../../en/guides/index.html">Guides</a>
+                <a href="../../en/privacy.html">Privacy Policy</a>
+                <a href="../../en/support.html">Support</a>
+                <a href="mailto:info@codestove.io">Contact</a>
+            </div>
+            <div class="copyright">© 2026 NWBW. All rights reserved.</div>
+        </footer>
+    </div>
+</body>
+</html>
