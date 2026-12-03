@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTMB on Apple Watch: GPX, Climbs &amp; Checkpoints - NWBW</title>
+    <meta name="description" content="Put the UTMB course (about 170 km, 10,000 m D+) on Apple Watch: where the official GPX is, how to set up checkpoints in NWBW, and pacing the big cols.">
+    <link rel="canonical" href="https://shine-codestove.github.io/nwbw-site/en/guides/utmb.html">
+    <link rel="alternate" hreflang="en" href="https://shine-codestove.github.io/nwbw-site/en/guides/utmb.html">
+    <link rel="alternate" hreflang="x-default" href="https://shine-codestove.github.io/nwbw-site/en/guides/utmb.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NWBW">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="UTMB on Apple Watch: GPX, Climbs &amp; Checkpoints - NWBW">
+    <meta property="og:description" content="Put the UTMB course (about 170 km, 10,000 m D+) on Apple Watch: where the official GPX is, how to set up checkpoints in NWBW, and pacing the big cols.">
+    <meta property="og:url" content="https://shine-codestove.github.io/nwbw-site/en/guides/utmb.html">
+    <meta property="og:image" content="https://shine-codestove.github.io/nwbw-site/assets/NWBW_logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="../../assets/NWBW_logo.png">
+    <link rel="apple-touch-icon" href="../../assets/NWBW_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where do I get the UTMB GPX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the Export as GPX option on the race page at montblanc.utmb.world. At our last check it was the 2026 track, so download the 2027 one when it is published. NWBW does not host the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can NWBW replace the LiveRun app or the mandatory phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. NWBW is a navigation aid on your Watch. Follow the race regulations for mandatory equipment and apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is NWBW free for UTMB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Importing and checkpoint editing are free. Courses longer than 30 km need NWBW Pro to be sent to your Watch, a one-time purchase ($6.99 in the US)."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://shine-codestove.github.io/nwbw-site/en/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://shine-codestove.github.io/nwbw-site/en/guides/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UTMB"
+    }
+  ]
+}
+    </script>
+    <style>
+        :root {
+            --primary: #FF5722;
+            --primary-dark: #E64A19;
+            --dark: #1A1A1A;
+            --darker: #0D0D0D;
+            --light: #FAFAFA;
+            --gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 87, 34, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--light);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .lang-switch a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .lang-switch a:hover {
+            color: var(--light);
+        }
+
+        .lang-switch a.active {
+            color: var(--primary);
+        }
+
+        .lang-switch .sep {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            padding-bottom: 80px;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .content .breadcrumb {
+            display: block;
+        }
+
+        .content .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+        .content .breadcrumb a:hover {
+            color: var(--light);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        .content a {
+            color: var(--primary);
+        }
+
+        .content ul, .content ol {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .content li {
+            margin-bottom: 8px;
+        }
+
+        /* Fact table */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .fact {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+
+        .fact .label {
+            display: block;
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .fact .value {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--light);
+            line-height: 1.4;
+        }
+
+        .fact .value small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        sup a {
+            font-size: 0.7rem;
+            text-decoration: none;
+            margin-left: 2px;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Steps */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            padding-left: 0 !important;
+        }
+
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 20px 20px 20px 68px;
+            margin-bottom: 12px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .steps li strong {
+            color: var(--light);
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(255, 87, 34, 0.08);
+            border: 1px solid rgba(255, 87, 34, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        a.card {
+            transition: all 0.3s ease;
+        }
+
+        a.card:hover {
+            background: rgba(255, 87, 34, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: var(--light);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            margin-bottom: 0;
+        }
+
+        .card .meta {
+            display: block;
+            color: var(--gray);
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+        }
+
+        /* Screenshots */
+        .shots {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0 8px;
+        }
+
+        .shots figure {
+            width: 150px;
+            text-align: center;
+        }
+
+        .shots img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .shots figcaption {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item h3 {
+            color: var(--light);
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta-box {
+            margin-top: 48px;
+            background: rgba(255, 87, 34, 0.1);
+            border: 1px solid rgba(255, 87, 34, 0.25);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .content a.btn-primary,
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .content a.btn-secondary,
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .sources {
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        .sources li {
+            color: var(--gray);
+        }
+
+        .disclaimer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--light);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            .steps li {
+                padding: 18px 16px 18px 60px;
+            }
+
+            .steps li::before {
+                left: 16px;
+            }
+
+            .cta-box {
+                padding: 24px 20px;
+            }
+
+            .shots figure {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../../en/index.html" class="logo"><img src="../../assets/NWBW_logo.png" alt="NWBW" class="logo-img">NWBW</a>
+                <div class="nav-right">
+                    <div class="nav-links">
+                        <a href="../../en/guides/index.html" class="active">Guides</a>
+                        <a href="../../en/privacy.html">Privacy Policy</a>
+                        <a href="../../en/support.html">Support</a>
+                    </div>
+                    <div class="lang-switch" aria-label="Language">
+                        <a href="../../guides/index.html" hreflang="ko" lang="ko">한국어</a>
+                        <span class="sep" aria-hidden="true">|</span>
+                        <a href="utmb.html" class="active" aria-current="page" lang="en">English</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">UTMB</span></nav>
+            <h1>UTMB on Apple Watch: GPX, climbs &amp; checkpoints</h1>
+            <p class="subtitle">A loop around Mont-Blanc from Chamonix through Italy and Switzerland: about 170 km and 10,000 m of climbing.</p>
+
+            <p>The UTMB loop is a sequence of long climbs to big cols: Col du Bonhomme, Col de la Seigne, Col des Pyramides Calcaires, Grand Col Ferret, and more. Finish times range from under 20 hours to more than 46. On a course this long, knowing how much of each climb is left, and how much margin you have at the next cut-off, is what a Watch screen is good for.</p>
+
+            <h2>At a glance</h2>
+            <div class="facts">
+                <div class="fact"><span class="label">Distance</span><span class="value">~170 km <small>(course profile: 176.9 km)</small><sup><a href="#src-1">[1]</a></sup></span></div>
+                <div class="fact"><span class="label">Elevation gain</span><span class="value">~10,000 m<sup><a href="#src-1">[1]</a></sup></span></div>
+                <div class="fact"><span class="label">High point</span><span class="value">2,571 m <small>(course profile)</small><sup><a href="#src-1">[1]</a></sup></span></div>
+                <div class="fact"><span class="label">Finish cut-off</span><span class="value">46 h 30 min <small>(2023 regulations)</small><sup><a href="#src-3">[3]</a></sup></span></div>
+                <div class="fact"><span class="label">Start / finish</span><span class="value">Chamonix<sup><a href="#src-1">[1]</a></sup></span></div>
+                <div class="fact"><span class="label">2027 event week</span><span class="value">August 22–28<sup><a href="#src-4">[4]</a></sup></span></div>
+            </div>
+            <p class="note">Figures are from the organizer's public pages, checked in December 2026. Courses, distances and cutoffs can change; the race's official information always wins.</p>
+
+            <h2>Get the official GPX</h2>
+            <p>The UTMB race page has an interactive course profile and map with an <strong>Export as GPX</strong> option.<sup><a href="#src-1">[1]</a></sup> When we checked in December 2026, the file it pointed to was the 2026 track; the 2027 track had not been published. The race notes that the course may be adjusted for terrain, so download it again once the 2027 course is out.<sup><a href="#src-1">[1]</a></sup></p>
+            <p><a href="https://montblanc.utmb.world/races/UTMB" class="btn btn-secondary" rel="nofollow noopener">UTMB race page ↗</a></p>
+
+            <h2>Put it on your Apple Watch with NWBW</h2>
+            <ol class="steps">
+                <li>Use <strong>Export as GPX</strong> on the race page and save the file to the Files app. Check that it is the track for your edition.</li>
+                <li>Tap it and choose <strong>Open in NWBW</strong>. Compare the distance and gain with the race page (about 170 km and 10,000 m; the course profile shows 176.9 km).</li>
+                <li>In <strong>Course Details → Race CPs</strong>, add the aid stations from the Runner's Guide. The course passes Les Houches, Saint-Gervais, Les Contamines, Les Chapieux, Lac Combal, Courmayeur, Arnouvaz, La Fouly, Champex-Lac, Trient, Vallorcine, and La Flégère before returning to Chamonix.</li>
+                <li>The regulations say cut-offs are for <strong>leaving</strong> the main aid stations and are published on the event website and in the Runner's Guide.<sup><a href="#src-2">[2]</a></sup> Enter them as time since the start, and remember to leave room for the time you spend at each station.</li>
+                <li>At around 170 km, sending the course to your Watch needs <strong>NWBW Pro</strong> (one-time purchase).</li>
+            </ol>
+            <p>Full step-by-step guide: <a href="gpx-to-apple-watch.html">How to follow a GPX race course on Apple Watch</a>.</p>
+
+            <h2>Screens that matter on this course</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Sections</h3>
+                    <p>Every col is a long climb. About 200 m before each one, NWBW announces its length, average grade, and gain; the Sections screen then shows climb left all the way to the top.</p>
+                </div>
+                <div class="card">
+                    <h3>Checkpoints</h3>
+                    <p>Distance and climb to the next aid station, estimated arrival, and time to its cut-off. With departure cut-offs, this tells you how long you can stay.</p>
+                </div>
+                <div class="card">
+                    <h3>Elevation</h3>
+                    <p>See where you are on the full Mont-Blanc profile and the gain left, which matters most on the second night.</p>
+                </div>
+            </div>
+            <div class="shots">
+                <figure><img src="../../assets/en/watch_sections.png" alt="Sections: distance and climb left" loading="lazy" width="150"><figcaption>Sections: distance and climb left</figcaption></figure>
+                <figure><img src="../../assets/en/watch_checkpoints.png" alt="Checkpoints: next CP, ETA, time to cutoff" loading="lazy" width="150"><figcaption>Checkpoints: next CP, ETA, time to cutoff</figcaption></figure>
+                <figure><img src="../../assets/en/watch_elevation.png" alt="Elevation: where you are on the profile" loading="lazy" width="150"><figcaption>Elevation: where you are on the profile</figcaption></figure>
+            </div>
+
+            <h2>Course notes for your Watch setup</h2>
+            <ul>
+                <li>Key passes on the course profile: Col du Bonhomme (2,329 m), Col de la Seigne (2,511 m), Col des Pyramides Calcaires (2,565 m), and Grand Col Ferret (2,527 m).<sup><a href="#src-1">[1]</a></sup></li>
+                <li>A smartphone is mandatory safety equipment, and a phone that is off or in airplane mode can get a 15-minute penalty.<sup><a href="#src-2">[2]</a></sup> Since your phone is on anyway, Companion Mode can save Watch battery.</li>
+                <li>Course markers are yellow and reflective. The regulations advise that if you can't see a marker, you're probably on the wrong path and should turn back.<sup><a href="#src-3">[3]</a></sup> NWBW's off-course alert gives you a second check at night.</li>
+                <li>Slower runners are out for close to two days. One Watch charge won't cover that; plan when you will charge.</li>
+            </ul>
+
+            <h2>FAQ</h2>
+            <div class="faq-item">
+                <h3>Where do I get the UTMB GPX?</h3>
+                <p>From the Export as GPX option on the race page at montblanc.utmb.world. At our last check it was the 2026 track, so download the 2027 one when it is published. NWBW does not host the file.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can NWBW replace the LiveRun app or the mandatory phone?</h3>
+                <p>No. NWBW is a navigation aid on your Watch. Follow the race regulations for mandatory equipment and apps.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is NWBW free for UTMB?</h3>
+                <p>Importing and checkpoint editing are free. Courses longer than 30 km need NWBW Pro to be sent to your Watch, a one-time purchase ($6.99 in the US).</p>
+            </div>
+
+            <div class="cta-box">
+                <h2>Get NWBW for Apple Watch</h2>
+                <p>Importing GPX files, checkpoint editing, and sending courses up to 30 km to your Watch are free. Sending a course longer than 30 km to your Watch needs NWBW Pro, a one-time purchase (not a subscription).</p>
+                <a href="https://apps.apple.com/us/app/nwbw/id6758130832" class="btn btn-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> App Store</a>
+            </div>
+
+            <h2>Sources</h2>
+            <ol class="sources">
+                <li id="src-1"><a href="https://montblanc.utmb.world/races/UTMB" rel="nofollow noopener">HOKA UTMB Mont-Blanc – UTMB race page (distance, gain, course profile, points, GPX export)</a></li>
+                <li id="src-2"><a href="https://montblanc.utmb.world/races-runners/other-information/regulation" rel="nofollow noopener">HOKA UTMB Mont-Blanc – Regulations (cut-off rules, smartphone penalty)</a></li>
+                <li id="src-3"><a href="https://montblanc.utmb.world/races-runners/other-information/mb-regulations" rel="nofollow noopener">HOKA UTMB Mont-Blanc – 2023 regulations (finish cut-off, markers)</a></li>
+                <li id="src-4"><a href="https://montblanc.utmb.world/" rel="nofollow noopener">HOKA UTMB Mont-Blanc – home page (2027 event week)</a></li>
+            </ol>
+            <p class="disclaimer">NWBW is not affiliated with, endorsed by, or sponsored by UTMB Group or HOKA UTMB Mont-Blanc. Race names are used only to describe the courses. NWBW does not host any race GPX files; download them from the organizer.</p>
+
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="../../en/index.html">Home</a>
+                <a href="../../en/guides/index.html">Guides</a>
+                <a href="../../en/privacy.html">Privacy Policy</a>
+                <a href="../../en/support.html">Support</a>
+                <a href="mailto:info@codestove.io">Contact</a>
+            </div>
+            <div class="copyright">© 2026 NWBW. All rights reserved.</div>
+        </footer>
+    </div>
+</body>
+</html>
