@@ -21,13 +21,27 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 ├── carousel.js         # 스크린샷 캐러셀 (한/영 공용, <html lang>으로 aria-label 언어 결정)
 ├── motion.css          # 모션 그래픽 스타일 (index 한/영 공용)
 ├── motion.js           # 모션 그래픽 동작 (index 한/영 공용)
+├── sitemap.xml         # 전체 페이지 목록 (페이지 추가 시 갱신)
+├── guides/             # 대회 코스 가이드 - 한국어 (허브, 일반 가이드, 국내 대회)
 ├── assets/             # 로고·스크린샷 (한국어 스크린샷, 언어 무관 이미지)
-│   └── en/             # 영어 앱 화면 스크린샷 (en/index.html 전용)
+│   └── en/             # 영어 앱 화면 스크린샷 (en/ 페이지 전용)
 └── en/                 # 영어 페이지 (한국어 페이지와 1:1 대응)
     ├── index.html
     ├── privacy.html
-    └── support.html
+    ├── support.html
+    └── guides/         # 대회 코스 가이드 - 영어 (허브, 일반 가이드, 해외 대회 + 트랜스제주)
 ```
+
+### 대회 코스 가이드 (`guides/`, `en/guides/`, 2026-12)
+
+- 검색 유입용 안내 페이지. 허브(`index.html`) + 일반 가이드(`gpx-to-apple-watch.html`, 한/영 1:1) + 대회별 페이지.
+- 해외 대회는 영어만, 국내 대회는 한국어만 있다(트랜스제주만 한/영 둘 다). 상대 언어 페이지가 없으면
+  hreflang은 자기 언어 + x-default만 두고, 언어 전환은 상대 언어 가이드 허브로 보낸다.
+- 대회 수치(거리·상승·CP·컷오프)는 모두 주최 측 공개 페이지에서 확인하고 페이지 하단 '출처'에 링크한다.
+  확인 못 한 수치는 쓰지 않는다. 대회 GPX 파일은 올리지 않고 주최 측 페이지로만 연결한다.
+- 대회 로고·사진 사용, 공식 제휴처럼 보이는 표현 금지. 하단에 "not affiliated" 고지를 둔다.
+- 각 페이지는 고유 title·description·canonical·hreflang·Open Graph와 JSON-LD(FAQPage/HowTo/BreadcrumbList)를 갖는다.
+  CSS는 다른 페이지처럼 `<style>` 인라인(가이드 페이지끼리 동일).
 
 ## 디자인 시스템
 
