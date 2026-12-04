@@ -42,6 +42,10 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 - 대회 로고·사진 사용, 공식 제휴처럼 보이는 표현 금지. 하단에 "not affiliated" 고지를 둔다.
 - 각 페이지는 고유 title·description·canonical·hreflang·Open Graph와 JSON-LD(FAQPage/HowTo/BreadcrumbList)를 갖는다.
   CSS는 다른 페이지처럼 `<style>` 인라인(가이드 페이지끼리 동일).
+- **다른 앱의 코스 가이드** (2026-12): 허브 `gpx-from-apps.html` + 서비스별 `*-to-apple-watch.html`
+  (Strava, Komoot, Garmin Connect, Suunto, AllTrails, gpx.studio는 한/영, 램블러는 한국어만).
+  내보내기 단계·유료 조건은 각 서비스 공식 도움말에서 확인한 것만 쓰고 '출처'에 링크한다. 메뉴명은 도움말 표기 그대로(한국어 도움말이 없으면 영어).
+  트랭글은 공식 GPX 내보내기 안내를 찾지 못해 페이지가 없다.
 
 ## 디자인 시스템
 
