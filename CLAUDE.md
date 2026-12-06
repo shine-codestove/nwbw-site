@@ -99,7 +99,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 - **hreflang**: 6개 페이지 모두 `<link rel="alternate" hreflang="ko|en|x-default">`를 절대 URL
   (`https://shine-codestove.github.io/nwbw-site/...`)로 가진다. x-default는 한국어 페이지. 새 페이지 추가 시 함께 넣는다.
 - **App Store 링크**: 한국어 페이지는 `apps.apple.com/kr/...`, 영어 페이지는 `https://apps.apple.com/us/app/nwbw/id6758130832`.
-- **스크린샷**: 영어 페이지는 `../assets/en/`의 영어 앱 화면을 쓴다(iPhone 1320×2868, 워치 422×514, 시뮬레이터 데모 데이터로 캡처). 한국어 시스템 화면(파일 앱 GPX 가져오기, 건강 권한)과 중복 경로 이탈 알림은 영어 페이지에서 뺐다. 스플래시(`스크린샷_1.png`), Strava 인증(`스크린샷_10.PNG`), 워치 지도(`워치_10.PNG`)는 언어 무관이라 공용으로 쓴다. 원본은 앱 저장소 `appstore-screenshots/en/`.
+- **스크린샷**: 영어 페이지는 `../assets/en/`의 영어 앱 화면을 쓴다(iPhone 1320×2868, 워치 422×514, 시뮬레이터 데모 데이터로 캡처). 한국어 시스템 화면(파일 앱 GPX 가져오기, 건강 권한)과 중복 경로 이탈 알림은 영어 페이지에서 뺐다. 스플래시(`스크린샷_1.png`), Strava 인증(`스크린샷_10.PNG`), 워치 지도(`워치_10.PNG`)는 언어 무관이라 공용으로 쓴다. 원본은 앱 저장소 `appstore-screenshots/en/`, iPhone 코스 목록·코스 상세·코스 추가·라이브 트래킹·기록 상세·기록을 코스로·설정은 1.1.0 세트 `appstore-screenshots/1.1.0/{ko,en}/iphone-6.9/`(한국어 `assets/아이폰_*.png`도 같은 세트).
 - **개인정보 처리방침**: 법적 문서이므로 한국어 원문을 바꾸면 영어 번역도 빠짐없이 같은 내용으로 갱신한다.
 
 ## 작업 시 유의사항
