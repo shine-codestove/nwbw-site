@@ -221,6 +221,7 @@
                     <p>트레일과 대회에서 필요한 기능을 모두 담았습니다.</p>
                 </div>
                 <div class="more" data-more>
+                    <template data-icon-tpl="battery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2.5"/><line x1="22" y1="11" x2="22" y2="13"/><polyline points="11.5 8.8 9 12 12 12 9.5 15.2"/></svg></template><template data-icon-tpl="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z"/><path d="M12 8.2c1.6 2 2.6 3.4 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.2 1-2.6 2.6-4.6z"/></svg></template><template data-icon-tpl="restore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><polyline points="3 3.5 3.5 7.5 7.5 7"/><polyline points="12 7.5 12 12 15 14"/></svg></template><template data-icon-tpl="flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="21.5" x2="5" y2="3"/><path d="M5 3.5h11l-2.5 4 2.5 4H5"/></svg></template><template data-icon-tpl="target"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></template>
                     <div class="more-list">
                         <div class="more-item open" data-kind="p" data-src="assets/아이폰_코스상세.png" data-alt="코스 상세 - 위성지도, 고도 차트, CP 구간 카드">
                             <button type="button" aria-expanded="true" aria-controls="more-0" id="more-btn-0">한눈에 보는 코스 상세<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
@@ -238,7 +239,7 @@
                             <button type="button" aria-expanded="false" aria-controls="more-3" id="more-btn-3">8가지 러닝 화면<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-3" role="region" aria-labelledby="more-btn-3">운동 통계 · 네비게이션 · 지도 · 구간 · CP · 고도 · 랩 · 컨트롤. 지도는 누르면 Digital Crown으로 확대·축소하고 드래그로 이동합니다. 통계는 순정 운동 앱처럼 큰 지표와 심박 존(Z1~Z5) 게이지를 보여 줍니다.</div>
                         </div>
-                        <div class="more-item" data-kind="w" data-src="assets/워치_러닝시작.png" data-alt="러닝 시작 - 고도 프로필과 코스 요약">
+                        <div class="more-item" data-kind="w" data-src="assets/워치_구간.png" data-alt="구간 화면 - 오르막 구간 남은 거리와 남은 상승">
                             <button type="button" aria-expanded="false" aria-controls="more-4" id="more-btn-4">클라임 안내<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-4" role="region" aria-labelledby="more-btn-4">오르막 시작 200m 전에 길이·평균 경사·상승고도를 음성으로 안내합니다. 실시간 경사도(%)와 상승 속도(VAM), 코스 기준 남은 상승고도까지 보며 페이스를 나누세요.</div>
                         </div>
@@ -246,15 +247,15 @@
                             <button type="button" aria-expanded="false" aria-controls="more-5" id="more-btn-5">로드 · 트레일 자유 러닝<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-5" role="region" aria-labelledby="more-btn-5">코스 없이 달릴 때는 로드와 트레일 중 고르세요. 로드는 현재·평균 페이스를, 트레일은 누적 상승과 지금 경사를 보여 줍니다. 마지막에 고른 종류를 기억합니다.</div>
                         </div>
-                        <div class="more-item" data-kind="w" data-src="assets/워치_10.PNG" data-alt="실시간 지도">
+                        <div class="more-item" data-kind="i" data-icon="battery">
                             <button type="button" aria-expanded="false" aria-controls="more-6" id="more-btn-6">배터리 · 보급 알림<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-6" role="region" aria-labelledby="more-btn-6">배터리 20%·10%와 결승 전 배터리 부족을 미리 알리고, 10%에서 배터리 절약 GPS로 바꿉니다. 보급 알림을 켜면 정해 둔 간격마다 먹고 마실 시간을 알려 줍니다.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="shield">
                             <button type="button" aria-expanded="false" aria-controls="more-7" id="more-btn-7">안전 기능<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-7" role="region" aria-labelledby="more-btn-7"><strong>방수 잠금</strong> — 비나 땀으로 화면이 잘못 눌리지 않습니다. <strong>일몰 경고</strong> — 예상 완주 시각이 일몰에 가까워지면 미리 음성으로 알려 줍니다. 네트워크 없이도 동작합니다.</div>
                         </div>
-                        <div class="more-item" data-kind="p" data-src="assets/아이폰_러닝기록.png" data-alt="러닝 기록 목록">
+                        <div class="more-item" data-kind="i" data-icon="restore">
                             <button type="button" aria-expanded="false" aria-controls="more-8" id="more-btn-8">러닝 기록 보존<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-8" role="region" aria-labelledby="more-btn-8">러닝 중 기록을 계속 저장합니다. 앱이 꺼져도 다시 열면 그대로 이어 달리고, 배터리가 꺼져 끝난 러닝도 저장할 수 있습니다.</div>
                         </div>
@@ -262,11 +263,11 @@
                             <button type="button" aria-expanded="false" aria-controls="more-9" id="more-btn-9">기록을 코스로<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-9" role="region" aria-labelledby="more-btn-9">달렸던 기록을 코스로 저장해 다시 달리거나 GPX로 내보낼 수 있습니다.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="flag">
                             <button type="button" aria-expanded="false" aria-controls="more-10" id="more-btn-10">랩 타임 & 동작 버튼<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-10" role="region" aria-labelledby="more-btn-10">Apple Watch Ultra의 <strong>동작 버튼</strong>을 누르면 바퀴마다 랩이 기록됩니다. 러닝 전에 누르면 자유 러닝이 바로 시작됩니다. 1km 자동 랩도 함께 기록합니다.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="target">
                             <button type="button" aria-expanded="false" aria-controls="more-11" id="more-btn-11">스마트 러닝 보조<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-11" role="region" aria-labelledby="more-btn-11"><strong>이동 시간·이동 페이스</strong> — 멈춰 있던 시간을 뺀 기록. <strong>목표 페이스 알림</strong> — 목표보다 느려지면 음성으로. 음성 알림 간격(거리/시간)도 자유롭게 설정합니다.</div>
                         </div>
@@ -275,7 +276,7 @@
                             <div class="more-body" id="more-12" role="region" aria-labelledby="more-btn-12">GPS 모드, 음성 알림, 목표 페이스, 화면 순서 등 iPhone에서 바꾼 설정이 Watch로 자동 동기화됩니다. 설정 → 일반 → 언어에서 시스템·한국어·English를 고르면 Watch도 같은 언어로 바뀝니다.</div>
                         </div>
                     </div>
-                    <div class="more-stage" aria-hidden="true"><div class="phone device" data-stage-phone><img src="assets/아이폰_코스상세.png" alt="코스 상세 - 위성지도, 고도 차트, CP 구간 카드"></div><div class="watch device" data-stage-watch hidden><img src="assets/워치_네비게이션.png" alt=""></div></div>
+                    <div class="more-stage" aria-hidden="true"><div class="phone device" data-stage-phone><img src="assets/아이폰_코스상세.png" alt="코스 상세 - 위성지도, 고도 차트, CP 구간 카드"></div><div class="stage-icon device" data-stage-icon hidden><span class="ic"></span><b></b></div><div class="watch device" data-stage-watch hidden><img src="assets/워치_네비게이션.png" alt=""></div></div>
                 </div>
             </div>
         </section>

@@ -221,6 +221,7 @@
                     <p>Everything you need on the trail and on race day.</p>
                 </div>
                 <div class="more" data-more>
+                    <template data-icon-tpl="battery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2.5"/><line x1="22" y1="11" x2="22" y2="13"/><polyline points="11.5 8.8 9 12 12 12 9.5 15.2"/></svg></template><template data-icon-tpl="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z"/><path d="M12 8.2c1.6 2 2.6 3.4 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.2 1-2.6 2.6-4.6z"/></svg></template><template data-icon-tpl="restore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><polyline points="3 3.5 3.5 7.5 7.5 7"/><polyline points="12 7.5 12 12 15 14"/></svg></template><template data-icon-tpl="flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="21.5" x2="5" y2="3"/><path d="M5 3.5h11l-2.5 4 2.5 4H5"/></svg></template><template data-icon-tpl="target"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></template>
                     <div class="more-list">
                         <div class="more-item open" data-kind="p" data-src="../assets/en/iphone_course_detail.png" data-alt="Course details - satellite map, elevation chart and checkpoint cards">
                             <button type="button" aria-expanded="true" aria-controls="more-0" id="more-btn-0">Course Details at a Glance<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
@@ -238,7 +239,7 @@
                             <button type="button" aria-expanded="false" aria-controls="more-3" id="more-btn-3">Eight Run Screens<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-3" role="region" aria-labelledby="more-btn-3">Stats · Navigation · Map · Sections · Checkpoints · Elevation · Laps · Controls. Tap the map to zoom with the Digital Crown and drag to move. Stats shows big, Workout-app-style metrics with a heart rate zone (Z1–Z5) gauge.</div>
                         </div>
-                        <div class="more-item" data-kind="w" data-src="../assets/en/watch_start_run.png" data-alt="Start Run - elevation profile and course summary">
+                        <div class="more-item" data-kind="w" data-src="../assets/en/watch_sections.png" data-alt="Sections - distance and climb left in the current climb">
                             <button type="button" aria-expanded="false" aria-controls="more-4" id="more-btn-4">Climb Guidance<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-4" role="region" aria-labelledby="more-btn-4">200 m before a climb begins, a voice prompt tells you its length, average grade and elevation gain. Pace yourself with real-time grade (%), vertical speed (VAM) and the gain left on the course.</div>
                         </div>
@@ -246,15 +247,15 @@
                             <button type="button" aria-expanded="false" aria-controls="more-5" id="more-btn-5">Road or Trail Free Run<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-5" role="region" aria-labelledby="more-btn-5">Running without a course? Choose Road or Trail. Road runs show current and average pace; trail runs show total gain and the grade you're on. The app remembers your last choice.</div>
                         </div>
-                        <div class="more-item" data-kind="w" data-src="../assets/워치_10.PNG" data-alt="Live map">
+                        <div class="more-item" data-kind="i" data-icon="battery">
                             <button type="button" aria-expanded="false" aria-controls="more-6" id="more-btn-6">Battery & Fuel Alerts<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-6" role="region" aria-labelledby="more-btn-6">Get alerts at 20% and 10% battery or if it may not last to the finish, with battery saver GPS at 10%. Turn on fuel reminders to be told when it's time to eat and drink.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="shield">
                             <button type="button" aria-expanded="false" aria-controls="more-7" id="more-btn-7">Safety Features<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-7" role="region" aria-labelledby="more-btn-7"><strong>Water Lock</strong> — rain or sweat can't tap the screen. <strong>Sunset warning</strong> — a voice warning when your estimated finish gets close to sunset. Works without a network connection.</div>
                         </div>
-                        <div class="more-item" data-kind="p" data-src="../assets/en/iphone_history.png" data-alt="Run history">
+                        <div class="more-item" data-kind="i" data-icon="restore">
                             <button type="button" aria-expanded="false" aria-controls="more-8" id="more-btn-8">Run Recovery<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-8" role="region" aria-labelledby="more-btn-8">Your run is saved as you go. If the app closes, reopen it and keep running, and save runs cut short by a dead battery.</div>
                         </div>
@@ -262,11 +263,11 @@
                             <button type="button" aria-expanded="false" aria-controls="more-9" id="more-btn-9">Save as Course<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-9" role="region" aria-labelledby="more-btn-9">Turn a past run into a course to run again, or export it as GPX.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="flag">
                             <button type="button" aria-expanded="false" aria-controls="more-10" id="more-btn-10">Lap Times & Action Button<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-10" role="region" aria-labelledby="more-btn-10">Press the <strong>Action Button</strong> on Apple Watch Ultra to record a lap each time around. Press it before a run to start a Free Run instantly. Automatic 1 km laps are recorded too.</div>
                         </div>
-                        <div class="more-item">
+                        <div class="more-item" data-kind="i" data-icon="target">
                             <button type="button" aria-expanded="false" aria-controls="more-11" id="more-btn-11">Smart Run Assist<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></button>
                             <div class="more-body" id="more-11" role="region" aria-labelledby="more-btn-11"><strong>Moving Time and Moving Pace</strong> — your run with stopped time left out. <strong>Target Pace</strong> — a voice alert when you fall behind. Voice alert intervals (by distance or time) are fully customizable.</div>
                         </div>
@@ -275,7 +276,7 @@
                             <div class="more-body" id="more-12" role="region" aria-labelledby="more-btn-12">GPS Mode, voice alerts, Target Pace, screen order and other settings you change on iPhone sync to your Watch automatically. Choose System, <span lang="ko">한국어</span>, or English in Settings → General → Language, and your Watch follows.</div>
                         </div>
                     </div>
-                    <div class="more-stage" aria-hidden="true"><div class="phone device" data-stage-phone><img src="../assets/en/iphone_course_detail.png" alt="Course details - satellite map, elevation chart and checkpoint cards"></div><div class="watch device" data-stage-watch hidden><img src="../assets/en/watch_navigation.png" alt=""></div></div>
+                    <div class="more-stage" aria-hidden="true"><div class="phone device" data-stage-phone><img src="../assets/en/iphone_course_detail.png" alt="Course details - satellite map, elevation chart and checkpoint cards"></div><div class="stage-icon device" data-stage-icon hidden><span class="ic"></span><b></b></div><div class="watch device" data-stage-watch hidden><img src="../assets/en/watch_navigation.png" alt=""></div></div>
                 </div>
             </div>
         </section>

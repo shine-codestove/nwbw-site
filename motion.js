@@ -115,27 +115,36 @@
         var root = document.querySelector('[data-more]');
         if (!root) return;
         var items = Array.prototype.slice.call(root.querySelectorAll('.more-item'));
-        var phone = root.querySelector('[data-stage-phone]');
-        var watch = root.querySelector('[data-stage-watch]');
+        var stage = {
+            p: root.querySelector('[data-stage-phone]'),
+            w: root.querySelector('[data-stage-watch]'),
+            i: root.querySelector('[data-stage-icon]')
+        };
+        var current = stage.p;
 
+        // 스크린샷(p=iPhone, w=Watch)이 있으면 기기 화면으로, 없으면(i) 그 기능 아이콘 카드로 바꾼다
         function show(item) {
-            var src = item.getAttribute('data-src');
-            if (!src) return; // 스크린샷이 없는 기능은 지금 화면을 그대로 둔다
-            var isPhone = item.getAttribute('data-kind') === 'p';
-            var on = isPhone ? phone : watch, off = isPhone ? watch : phone;
-            var img = on.querySelector('img');
-            if (img.getAttribute('src') === src && !on.hidden) return;
-            var swap = function () {
-                img.src = src;
-                img.alt = item.getAttribute('data-alt') || '';
-                off.hidden = true;
-                on.hidden = false;
+            var kind = item.getAttribute('data-kind');
+            var on = stage[kind];
+            if (!on) return;
+            var apply = function () {
+                if (kind === 'i') {
+                    var tpl = root.querySelector('[data-icon-tpl="' + item.getAttribute('data-icon') + '"]');
+                    on.querySelector('.ic').innerHTML = tpl ? tpl.innerHTML : '';
+                    on.querySelector('b').textContent = item.querySelector('button').textContent;
+                } else {
+                    var img = on.querySelector('img');
+                    img.src = item.getAttribute('data-src');
+                    img.alt = item.getAttribute('data-alt') || '';
+                }
+                Object.keys(stage).forEach(function (k) { stage[k].hidden = stage[k] !== on; });
+                current = on;
                 requestAnimationFrame(function () { on.classList.remove('swap'); });
             };
-            if (reduceMotion) { swap(); return; }
+            if (reduceMotion) { apply(); return; }
+            current.classList.add('swap');
             on.classList.add('swap');
-            (off.hidden ? on : off).classList.add('swap');
-            setTimeout(swap, 180);
+            setTimeout(apply, 180);
         }
 
         items.forEach(function (item) {
