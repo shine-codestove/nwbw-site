@@ -68,7 +68,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 - **히어로**: 큰 헤드라인(No Way / But Way), 한 줄 설명, App Store 버튼, 그 아래 iPhone(코스 상세) + Watch(네비게이션) 목업. 배경은 일출빛 그라데이션과 옅은 산 능선 3겹.
 - **함께 쓰는**: Apple Watch · Apple 건강 · Strava · GPX 글자 로고 줄.
 - **레이스 데이 카드** `.rcard`: 파스텔 카드 3장(구간 · CP · 고도), 아래에 Watch 목업이 잘려 보인다.
-- **큰 패널** `.panel`: 글 + iPhone 목업 2열. `.flip`으로 좌우를 바꾼다. 코스·보급 계획(Pro) → (코스 여정) → 라이브 트래킹·기록.
+- **큰 패널** `.panel`: 글 + iPhone 목업 2열. `.flip`으로 좌우를 바꾼다. 코스·보급 계획(Pro)·음성 레이스 가이드(말풍선 `.bubble` + Watch, 실제 음성 문구는 앱 저장소 `docs/VOICE.md`·`VoiceGuide.swift`와 맞춘다) → (코스 여정) → 라이브 트래킹·기록.
 - **코스 여정** `.journey`: 어두운 띠 `.dark-band` 안에 둔다(이 띠가 motion.css가 쓰는 `--light`·`--gray`·`--darker`를 정의). 스크롤 고정 장면, 카드 숫자는 프로필 계산과 맞춰 두었으니 프로필을 바꾸면 같이 고친다.
 - **그리고 더 있습니다** `[data-more]`: 왼쪽 아코디언, 오른쪽 기기 화면. 항목의 `data-kind`(p=iPhone, w=Watch)·`data-src`·`data-alt`로 화면을 바꾸고, `data-src`가 없는 항목은 화면을 그대로 둔다.
 - **무료 · Pro** `.pro-card`(어두운 카드) → **시작 3단계** `.step` → **마무리**(브랜드 문구 + App Store + 이사야 43:19) → 푸터.
