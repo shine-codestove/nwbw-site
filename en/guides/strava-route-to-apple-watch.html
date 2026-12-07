@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to follow a Strava route on Apple Watch (GPX) - NWBW</title>
-    <meta name="description" content="Export a Strava route as GPX on the Strava website, import it into NWBW on iPhone and follow it on Apple Watch. Includes which steps need a Strava subscription.">
+    <meta name="description" content="Import a Strava route straight into NWBW on iPhone, or export it as GPX on the Strava website, then follow it on Apple Watch. Includes which steps need a Strava subscription.">
     <link rel="canonical" href="https://shine-codestove.github.io/nwbw-site/en/guides/strava-route-to-apple-watch.html">
     <link rel="alternate" hreflang="ko" href="https://shine-codestove.github.io/nwbw-site/guides/strava-route-to-apple-watch.html">
     <link rel="alternate" hreflang="en" href="https://shine-codestove.github.io/nwbw-site/en/guides/strava-route-to-apple-watch.html">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="NWBW">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="How to follow a Strava route on Apple Watch (GPX) - NWBW">
-    <meta property="og:description" content="Export a Strava route as GPX on the Strava website, import it into NWBW on iPhone and follow it on Apple Watch. Includes which steps need a Strava subscription.">
+    <meta property="og:description" content="Import a Strava route straight into NWBW on iPhone, or export it as GPX on the Strava website, then follow it on Apple Watch. Includes which steps need a Strava subscription.">
     <meta property="og:url" content="https://shine-codestove.github.io/nwbw-site/en/guides/strava-route-to-apple-watch.html">
     <meta property="og:image" content="https://shine-codestove.github.io/nwbw-site/assets/NWBW_logo.png">
     <meta name="twitter:card" content="summary">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to follow a Strava route on Apple Watch",
-  "description": "Export a Strava route as GPX on the Strava website, import it into NWBW on iPhone and follow it on Apple Watch. Includes which steps need a Strava subscription.",
+  "description": "Import a Strava route straight into NWBW on iPhone, or export it as GPX on the Strava website, then follow it on Apple Watch. Includes which steps need a Strava subscription.",
   "tool": [
     {
       "@type": "HowToTool",
@@ -46,48 +46,36 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "Open the route",
-      "text": "Sign in at strava.com in a desktop browser and open the route you want. Besides your own routes, you can export any public route from the Strava website.2"
+      "name": "Open Strava routes",
+      "text": "In NWBW's Courses tab, tap + Course (Add Course when the list is empty) and choose Strava Route."
     },
     {
       "@type": "HowToStep",
       "position": 2,
-      "name": "Export as GPX",
-      "text": "Click the down arrow icon on the route page and choose GPX.2 The file is saved to your computer's Downloads folder."
+      "name": "Connect Strava",
+      "text": "The first time, connect your Strava account right from that screen. If you connected earlier only to upload runs, tap Reconnect Strava to allow reading your routes. Private routes only show up if you also allow access to your private data on Strava's permission screen."
     },
     {
       "@type": "HowToStep",
       "position": 3,
-      "name": "Move the file to your iPhone",
-      "text": "If you downloaded it on a computer, move the GPX file to your iPhone with AirDrop, iCloud Drive or email. If you downloaded it on the iPhone, it is in the Downloads folder of the Files app."
+      "name": "Pick a route",
+      "text": "The routes saved in your Strava account are listed with name, distance and elevation gain. Tap one to download it as GPX and add it to your courses, then give it a name."
     },
     {
       "@type": "HowToStep",
       "position": 4,
-      "name": "Open it in NWBW",
-      "text": "In Files or Mail, tap the GPX file and choose Open in NWBW (or use the Share button). Or, in NWBW's Courses tab, tap + GPX (Add Course when the list is empty) and pick the file."
+      "name": "Send it to your Watch",
+      "text": "In Course Details, tap Send to Watch. You'll see a confirmation when it's saved. If the Watch app was closed, the course arrives automatically the next time you open it. Courses up to 30 km are free to send."
     },
     {
       "@type": "HowToStep",
       "position": 5,
-      "name": "Check the course",
-      "text": "The course appears in your course list with a satellite map, elevation profile and total gain. Check that the distance and gain roughly match what the original app showed."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 6,
-      "name": "Send it to your Watch",
-      "text": "In Course Details, tap Send to Watch. You'll see a confirmation when it's saved. Courses up to 30 km are free to send."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 7,
       "name": "Start on your Watch",
       "text": "Open NWBW on Apple Watch, pick the course and tap Start Run. Wait outdoors for about 30 seconds so GPS settles. Once the course is on the Watch, you can run without your iPhone."
     },
     {
       "@type": "HowToStep",
-      "position": 8,
+      "position": 6,
       "name": "Follow it",
       "text": "The Navigation screen shows the direction and distance to the next turn, and haptics and voice tell you if you leave the route. The Sections and Elevation screens show distance and climb left."
     }
@@ -120,7 +108,7 @@
       "name": "Can NWBW upload my runs to Strava?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Connect Strava in Settings and upload from a run's detail screen. NWBW can't pull Strava routes directly, so routes come in as GPX files."
+        "text": "Yes. Connect Strava in Settings and upload from a run's detail screen. The same connection lets you import Strava routes from + Course → Strava Route in the Courses tab."
       }
     },
     {
@@ -690,33 +678,41 @@
         <main class="content">
             <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html">Guides</a> <span aria-hidden="true">›</span> <a href="gpx-from-apps.html">Routes from other apps</a> <span aria-hidden="true">›</span> <span aria-current="page">Strava routes</span></nav>
             <h1>How to follow a Strava route on Apple Watch</h1>
-            <p class="subtitle">Export the GPX on the Strava website → import it into NWBW on iPhone → send it to your Watch.</p>
+            <p class="subtitle">Import the Strava route right in NWBW (or export a GPX on the web) → send it to your Watch.</p>
 
-            <p>Routes you create or save on Strava can be exported as GPX files, and NWBW turns that GPX into course navigation on Apple Watch. These steps follow Strava's own help articles.</p>
+            <p>NWBW imports the routes saved in your Strava account right in the app and turns them into course navigation on Apple Watch. If you'd rather not connect Strava, export the route as a GPX file on the web and import that instead. The GPX export steps follow Strava's own help articles.</p>
 
             <div class="facts">
-                <div class="fact"><span class="label">Export from</span><span class="value">Strava website</span></div>
+                <div class="fact"><span class="label">Import from</span><span class="value">NWBW app <small>(or GPX from the Strava website)</small></span></div>
                 <div class="fact"><span class="label">Creating new routes</span><span class="value">Strava subscription<sup><a href="#src-1">1</a></sup></span></div>
                 <div class="fact"><span class="label">File format</span><span class="value">GPX <small>(TCX also offered)</small></span></div>
             </div>
 
-            <h2>1. Export the GPX from Strava</h2>
+            <h2>1. Import a Strava route right in NWBW</h2>
+            <ol class="steps">
+                <li><strong>Open Strava routes.</strong> In NWBW's Courses tab, tap <strong>+ Course</strong> (<strong>Add Course</strong> when the list is empty) and choose <strong>Strava Route</strong>.</li>
+                <li><strong>Connect Strava.</strong> The first time, connect your Strava account right from that screen. If you connected earlier only to upload runs, tap <strong>Reconnect Strava</strong> to allow reading your routes. Private routes only show up if you also allow access to your private data on Strava's permission screen.</li>
+                <li><strong>Pick a route.</strong> The routes saved in your Strava account are listed with name, distance and elevation gain. Tap one to download it as GPX and add it to your courses, then give it a name. If you already have a course with the same path, NWBW tells you.</li>
+            </ol>
+            <p class="note">If you'd rather not connect Strava, export a GPX file on the web as in steps 2 and 3 below. Once the course is imported, go to step 4.</p>
+
+            <h2>2. Or export the GPX on the Strava website</h2>
             <ol class="steps">
                 <li><strong>Open the route.</strong> Sign in at strava.com in a desktop browser and open the route you want. Besides your own routes, you can export any public route from the Strava website.<sup><a href="#src-2">2</a></sup></li>
                 <li><strong>Export as GPX.</strong> Click the <strong>down arrow icon</strong> on the route page and choose <strong>GPX</strong>.<sup><a href="#src-2">2</a></sup> The file is saved to your computer's Downloads folder.</li>
             </ol>
             <p class="note">Strava's help describes route export on the website only; it doesn't give steps for the mobile app, so neither do we. Creating new routes needs a Strava subscription on both web and app.<sup><a href="#src-1">1</a>, <a href="#src-4">4</a></sup></p>
 
-            <h2>2. Import it into NWBW on iPhone</h2>
+            <h2>3. Import the GPX file into NWBW</h2>
             <ol class="steps">
                 <li><strong>Move the file to your iPhone.</strong> If you downloaded it on a computer, move the GPX file to your iPhone with AirDrop, iCloud Drive or email. If you downloaded it on the iPhone, it is in the Downloads folder of the Files app.</li>
-                <li><strong>Open it in NWBW.</strong> In Files or Mail, tap the GPX file and choose <strong>Open in NWBW</strong> (or use the Share button). Or, in NWBW's Courses tab, tap <strong>+ GPX</strong> (<strong>Add Course</strong> when the list is empty) and pick the file.</li>
+                <li><strong>Open it in NWBW.</strong> In Files or Mail, tap the GPX file and choose <strong>Open in NWBW</strong> (or use the Share button). Or, in NWBW's Courses tab, tap <strong>+ Course</strong> (<strong>Add Course</strong> when the list is empty), choose <strong>GPX File</strong> and pick the file.</li>
                 <li><strong>Check the course.</strong> The course appears in your course list with a satellite map, elevation profile and total gain. Check that the distance and gain roughly match what the original app showed.</li>
             </ol>
 
-            <h2>3. Send it to Apple Watch and follow it</h2>
+            <h2>4. Send it to Apple Watch and follow it</h2>
             <ol class="steps">
-                <li><strong>Send it to your Watch.</strong> In Course Details, tap <strong>Send to Watch</strong>. You'll see a confirmation when it's saved. Courses up to 30 km are free to send.</li>
+                <li><strong>Send it to your Watch.</strong> In Course Details, tap <strong>Send to Watch</strong>. You'll see a confirmation when it's saved. If the Watch app was closed, the course arrives automatically the next time you open it. Courses up to 30 km are free to send.</li>
                 <li><strong>Start on your Watch.</strong> Open NWBW on Apple Watch, pick the course and tap <strong>Start Run</strong>. Wait outdoors for about 30 seconds so GPS settles. Once the course is on the Watch, you can run without your iPhone.</li>
                 <li><strong>Follow it.</strong> The Navigation screen shows the direction and distance to the next turn, and haptics and voice tell you if you leave the route. The Sections and Elevation screens show distance and climb left.</li>
             </ol>
@@ -743,7 +739,7 @@
             </div>
             <div class="faq-item">
                 <h3>Can NWBW upload my runs to Strava?</h3>
-                <p>Yes. Connect Strava in Settings and upload from a run's detail screen. NWBW can't pull Strava routes directly, so routes come in as GPX files.</p>
+                <p>Yes. Connect Strava in Settings and upload from a run's detail screen. The same connection lets you import Strava routes from + Course → Strava Route in the Courses tab.</p>
             </div>
             <div class="faq-item">
                 <h3>Do I need my iPhone while running?</h3>
