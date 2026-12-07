@@ -1,76 +1,12 @@
-// NWBW 모션 그래픽 (index.html · en/index.html 공용)
-// - 히어로: 트레일 길이 측정 → 드로잉, 러너가 트레일을 따라 정상까지 반복 이동, 능선 패럴랙스
+// NWBW 모션·동작 (index.html · en/index.html 공용)
 // - 코스 여정: 스크롤 진행률에 따라 러너가 고도 프로필을 달리고, 지점마다 기능 카드 전환
+// - 더 많은 기능: 아코디언을 열면 오른쪽 기기 화면이 그 기능의 스크린샷으로 바뀜
 // - 등장 효과: 카드가 화면에 들어올 때 페이드업
 (function () {
     'use strict';
 
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var NS = 'http://www.w3.org/2000/svg';
-
-    /* ---------- Hero ---------- */
-    function initHero() {
-        var trail = document.querySelector('[data-hero-trail]');
-        var runner = document.querySelector('[data-hero-runner]');
-        var ridges = document.querySelector('.hs-ridges');
-        if (!trail) return;
-
-        var len = trail.getTotalLength();
-        trail.style.setProperty('--len', len.toFixed(0));
-
-        function place(t) {
-            var p = trail.getPointAtLength(len * t);
-            runner.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
-        }
-
-        if (reduceMotion) {
-            place(1);
-            return;
-        }
-
-        // 드로잉(0.6s 지연 + 3.2s)과 같은 속도로 따라 오르고, 이후 7초마다 다시 오른다
-        var start = null;
-        var DRAW_DELAY = 600, DRAW = 3200, LOOP = 7000, REST = 1400;
-        function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-        function frame(ts) {
-            if (start === null) start = ts;
-            var el = ts - start;
-            var t;
-            if (el < DRAW_DELAY) {
-                t = 0;
-                runner.style.opacity = 0;
-            } else if (el < DRAW_DELAY + DRAW) {
-                t = ease((el - DRAW_DELAY) / DRAW);
-                runner.style.opacity = 1;
-            } else {
-                var k = (el - DRAW_DELAY - DRAW) % LOOP;
-                if (k < REST) {
-                    t = 1;
-                    runner.style.opacity = 1 - k / REST;
-                } else {
-                    t = ease((k - REST) / (LOOP - REST));
-                    runner.style.opacity = Math.min(1, (k - REST) / 400);
-                }
-            }
-            place(t);
-            requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-
-        // 능선 패럴랙스
-        if (ridges) {
-            var ticking = false;
-            window.addEventListener('scroll', function () {
-                if (ticking) return;
-                ticking = true;
-                requestAnimationFrame(function () {
-                    var y = Math.min(window.scrollY, window.innerHeight * 1.2);
-                    ridges.style.setProperty('--sy', y.toFixed(0));
-                    ticking = false;
-                });
-            }, { passive: true });
-        }
-    }
 
     /* ---------- Journey ---------- */
     function initJourney() {
@@ -174,9 +110,63 @@
         onScroll();
     }
 
+    /* ---------- More features (accordion) ---------- */
+    function initMore() {
+        var root = document.querySelector('[data-more]');
+        if (!root) return;
+        var items = Array.prototype.slice.call(root.querySelectorAll('.more-item'));
+        var stage = {
+            p: root.querySelector('[data-stage-phone]'),
+            w: root.querySelector('[data-stage-watch]'),
+            i: root.querySelector('[data-stage-icon]')
+        };
+        var current = stage.p;
+
+        // 스크린샷(p=iPhone, w=Watch)이 있으면 기기 화면으로, 없으면(i) 그 기능 아이콘 카드로 바꾼다
+        function show(item) {
+            var kind = item.getAttribute('data-kind');
+            var on = stage[kind];
+            if (!on) return;
+            var apply = function () {
+                if (kind === 'i') {
+                    var tpl = root.querySelector('[data-icon-tpl="' + item.getAttribute('data-icon') + '"]');
+                    on.querySelector('.ic').innerHTML = tpl ? tpl.innerHTML : '';
+                    on.querySelector('b').textContent = item.querySelector('button').textContent;
+                } else {
+                    var img = on.querySelector('img');
+                    img.src = item.getAttribute('data-src');
+                    img.alt = item.getAttribute('data-alt') || '';
+                }
+                Object.keys(stage).forEach(function (k) { stage[k].hidden = stage[k] !== on; });
+                current = on;
+                requestAnimationFrame(function () { on.classList.remove('swap'); });
+            };
+            if (reduceMotion) { apply(); return; }
+            current.classList.add('swap');
+            on.classList.add('swap');
+            setTimeout(apply, 180);
+        }
+
+        items.forEach(function (item) {
+            var btn = item.querySelector('button');
+            btn.addEventListener('click', function () {
+                var opening = !item.classList.contains('open');
+                items.forEach(function (o) {
+                    o.classList.remove('open');
+                    o.querySelector('button').setAttribute('aria-expanded', 'false');
+                });
+                if (opening) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                    show(item);
+                }
+            });
+        });
+    }
+
     /* ---------- Reveal ---------- */
     function initReveal() {
-        var targets = document.querySelectorAll('.features .feature-card, .how-it-works .feature-card, .screenshots, .closing, .verse');
+        var targets = document.querySelectorAll('.reveal-up, .rcard, .panel, .step');
         if (reduceMotion || !('IntersectionObserver' in window)) return;
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
@@ -194,8 +184,8 @@
     }
 
     function init() {
-        initHero();
         initJourney();
+        initMore();
         initReveal();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -7,8 +7,8 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 
 ## 기술 스택
 
-- **HTML5 + CSS3** (순수 정적 사이트, 스크린샷 캐러셀 `carousel.js`, 모션 그래픽 `motion.js`/`motion.css`)
-- **Google Fonts**: Outfit (300, 400, 600, 700, 800)
+- **HTML5 + CSS3** (순수 정적 사이트, 메인 페이지 공용 스타일 `home.css`, 모션·동작 `motion.js`/`motion.css`)
+- **글꼴**: 메인 페이지는 Pretendard(jsDelivr) + Outfit(로고·헤드라인 숫자), 나머지 페이지는 Outfit
 - **빌드 도구 없음**: 패키지 매니저, 번들러, CI/CD 파이프라인 없음
 - **배포**: GitHub Pages (정적 파일 직접 서빙)
 
@@ -18,9 +18,9 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 ├── index.html          # 메인 랜딩 페이지 (앱 소개, 기능, 사용 방법) - 한국어
 ├── privacy.html        # 개인정보 처리방침 - 한국어
 ├── support.html        # 고객 지원 및 FAQ - 한국어
-├── carousel.js         # 스크린샷 캐러셀 (한/영 공용, <html lang>으로 aria-label 언어 결정)
-├── motion.css          # 모션 그래픽 스타일 (index 한/영 공용)
-├── motion.js           # 모션 그래픽 동작 (index 한/영 공용)
+├── home.css            # 메인 페이지 스타일 (index 한/영 공용, 밝은 테마)
+├── motion.css          # 코스 여정·등장 효과 스타일 (index 한/영 공용)
+├── motion.js           # 코스 여정·기능 아코디언·등장 효과 (index 한/영 공용)
 ├── sitemap.xml         # 전체 페이지 목록 (페이지 추가 시 갱신)
 ├── guides/             # 대회 코스 가이드 - 한국어 (허브, 일반 가이드, 국내 대회)
 ├── assets/             # 로고·스크린샷 (한국어 스크린샷, 언어 무관 이미지)
@@ -60,21 +60,27 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 --gray: #888888          /* 보조 텍스트 */
 ```
 
-### 모션 그래픽 (index 전용, 2026-11)
+### 메인 페이지 (index, 2026-12 Bevel 참고 개편)
 
-- **히어로 장면** `.hero-scene`: 등고선(천천히 회전), 일출 빛, 산 능선 3겹(스크롤 패럴랙스, `--depth`), 안개, 정상까지
-  저절로 그려지는 트레일 + 반복해서 오르는 러너, 정상 깃발, 내비 칩 3개(직진·오르막 200m 전·CP 급수).
-  히어로 아래에 풍경 자리를 `padding-bottom`으로 확보한다. 도형 좌표는 SVG path로 마크업에 들어 있다.
-- **코스 여정** `.journey`(`data-journey`): 스크롤 고정(sticky) 장면. 스크롤 진행률로 러너가 고도 프로필을 달리고,
-  `.jcard`의 `data-at`(0~1) 지점마다 카드가 바뀐다. 거리·고도·누적 상승은 프로필에서 계산(`data-total-km`).
-  카드 숫자(총 상승 1,297m, 정상 1,403m, 남은 상승 229m)는 이 계산과 맞춰 두었으니 프로필을 바꾸면 같이 고친다.
-- **등장 효과**: 기능 카드·사용 방법·마무리 섹션에 JS가 `.reveal` 클래스를 붙여 페이드업.
-- `prefers-reduced-motion`이면 모든 움직임을 끄고 최종 상태(여정 카드 전체 목록)로 보여준다.
+[bevel.health](https://www.bevel.health/)의 구성을 참고한 밝은 레이아웃. 스타일은 `home.css`(한/영 공용), 인라인 `<style>` 없음.
+
+- **떠 있는 알약 내비** `.topbar`: 화면 위 가운데 고정. 로고 · 가이드 · 지원 · 언어 전환 · 검은 "앱 받기" 버튼. 768px 이하에서 `.nav-links`와 로고 글자를 숨긴다.
+- **히어로**: 큰 헤드라인(No Way / But Way), 한 줄 설명, App Store 버튼, 그 아래 iPhone(코스 상세) + Watch(네비게이션) 목업. 배경은 일출빛 그라데이션과 옅은 산 능선 3겹.
+- **함께 쓰는**: Apple Watch · Apple 건강 · Strava · GPX 글자 로고 줄.
+- **레이스 데이 카드** `.rcard`: 파스텔 카드 3장(구간 · CP · 고도), 아래에 Watch 목업이 잘려 보인다.
+- **큰 패널** `.panel`: 글 + iPhone 목업 2열. `.flip`으로 좌우를 바꾼다. 코스·보급 계획(Pro)·음성 레이스 가이드(말풍선 `.bubble` + Watch, 실제 음성 문구는 앱 저장소 `docs/VOICE.md`·`VoiceGuide.swift`와 맞춘다) → (코스 여정) → 라이브 트래킹·기록.
+- **코스 여정** `.journey`: 어두운 띠 `.dark-band` 안에 둔다(이 띠가 motion.css가 쓰는 `--light`·`--gray`·`--darker`를 정의). 스크롤 고정 장면, 카드 숫자는 프로필 계산과 맞춰 두었으니 프로필을 바꾸면 같이 고친다.
+- **그리고 더 있습니다** `[data-more]`: 왼쪽 아코디언, 오른쪽 기기 화면. 항목의 `data-kind`(p=iPhone, w=Watch)·`data-src`·`data-alt`로 화면을 바꾸고, `data-src`가 없는 항목은 화면을 그대로 둔다.
+- **무료 · Pro** `.pro-card`(어두운 카드) → **시작 3단계** `.step` → **마무리**(브랜드 문구 + App Store + 이사야 43:19) → 푸터.
+- **기기 목업**: `.phone`(iPhone 1320×2868 스크린샷), `.watch`(422×514, 밴드·크라운은 CSS 의사 요소). 이미지 하나만 넣으면 된다.
+- **등장 효과**: `.reveal-up`, `.rcard`, `.panel`, `.step`에 JS가 `.reveal`을 붙여 페이드업.
+- `prefers-reduced-motion`이면 움직임을 끄고 코스 여정은 카드 전체 목록으로 보여준다.
 - 한/영 마크업은 같은 구조. 문구만 다르니 한쪽을 고치면 다른 쪽도 같이 고친다.
+- 다른 페이지(지원·개인정보·가이드)는 아직 기존 다크 테마다.
 
 ### 레이아웃
 
-- 최대 너비: index 1200px / 콘텐츠 페이지 800px
+- 최대 너비: index 1200px(`.wrap`) / 콘텐츠 페이지 800px
 - 반응형 브레이크포인트: 768px (모바일에서 네비게이션 숨김)
 - 그리드: `auto-fit minmax(280px, 1fr)` (features), `auto-fit minmax(220px, 1fr)` (tips)
 
@@ -93,7 +99,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 - **영어 용어**: 앱의 영어 UI 표기를 따른다 (Courses, Records, Settings, Free Run, Navigation, Map, Elevation, Stats, Laps,
   Controls, Backtrack, Sunset warning, Auto-Pause, Target Pace, Companion Mode, Live Tracking, Mark Lap, Run Assist,
   GPS Mode: High Accuracy / Balanced / Battery Saver, Apple Health).
-- **경로**: `en/` 페이지는 `../assets/...`, `../carousel.js`, `../motion.css`, `../motion.js`를 쓰고, 영어 페이지끼리는 같은 폴더 상대 경로(`privacy.html`)로 연결한다.
+- **경로**: `en/` 페이지는 `../assets/...`, `../home.css`, `../motion.css`, `../motion.js`를 쓰고, 영어 페이지끼리는 같은 폴더 상대 경로(`privacy.html`)로 연결한다.
 - **언어 전환**: 모든 페이지 헤더의 `.lang-switch`("한국어 | English")가 상대 언어의 같은 페이지로 연결된다.
   `.nav-links`는 768px 이하에서 숨겨지므로 `.lang-switch`는 `.nav-links` 밖(`.nav-right` 안)에 둔다.
 - **hreflang**: 6개 페이지 모두 `<link rel="alternate" hreflang="ko|en|x-default">`를 절대 URL
@@ -104,7 +110,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 
 ## 작업 시 유의사항
 
-- 6개 HTML 파일(한국어 3 + `en/` 3) 모두에 CSS가 `<style>` 태그로 인라인 포함됨 (공통 CSS 파일 없음)
+- 메인(index 한/영)은 `home.css`를 쓰고, 지원·개인정보·가이드 페이지는 CSS가 `<style>` 태그로 인라인 포함됨
 - 스타일 변경 시 각 파일의 공통 부분(헤더, 푸터, 색상 변수 등)을 모두 동기화해야 함
-- 동적 기능은 `carousel.js`처럼 별도 JS 파일로 추가 (한/영 공용이면 `<html lang>`으로 문구 분기)
+- 동적 기능은 `motion.js`처럼 별도 JS 파일로 추가 (한/영 공용이면 `<html lang>`으로 문구 분기)
 - 각 페이지 간 네비게이션은 상대 경로(`privacy.html`, `support.html`) 사용 (같은 언어 폴더 안에서)
