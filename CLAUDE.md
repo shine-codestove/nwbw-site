@@ -7,8 +7,8 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 
 ## 기술 스택
 
-- **HTML5 + CSS3** (순수 정적 사이트, 메인 페이지 공용 스타일 `home.css`, 모션·동작 `motion.js`/`motion.css`)
-- **글꼴**: 메인 페이지는 Pretendard(jsDelivr) + Outfit(로고·헤드라인 숫자), 나머지 페이지는 Outfit
+- **HTML5 + CSS3** (순수 정적 사이트, 메인 스타일 `home.css`, 지원·개인정보·가이드 공용 스타일 `page.css`, 모션·동작 `motion.js`/`motion.css`)
+- **글꼴**: 모든 페이지 Pretendard(jsDelivr) + Outfit(로고·헤드라인 숫자)
 - **빌드 도구 없음**: 패키지 매니저, 번들러, CI/CD 파이프라인 없음
 - **배포**: GitHub Pages (정적 파일 직접 서빙)
 
@@ -19,6 +19,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 ├── privacy.html        # 개인정보 처리방침 - 한국어
 ├── support.html        # 고객 지원 및 FAQ - 한국어
 ├── home.css            # 메인 페이지 스타일 (index 한/영 공용, 밝은 테마)
+├── page.css            # 지원·개인정보·가이드 공용 스타일 (한/영, 밝은 테마)
 ├── motion.css          # 코스 여정·등장 효과 스타일 (index 한/영 공용)
 ├── motion.js           # 코스 여정·기능 아코디언·등장 효과 (index 한/영 공용)
 ├── sitemap.xml         # 전체 페이지 목록 (페이지 추가 시 갱신)
@@ -41,7 +42,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
   확인 못 한 수치는 쓰지 않는다. 대회 GPX 파일은 올리지 않고 주최 측 페이지로만 연결한다.
 - 대회 로고·사진 사용, 공식 제휴처럼 보이는 표현 금지. 하단에 "not affiliated" 고지를 둔다.
 - 각 페이지는 고유 title·description·canonical·hreflang·Open Graph와 JSON-LD(FAQPage/HowTo/BreadcrumbList)를 갖는다.
-  CSS는 다른 페이지처럼 `<style>` 인라인(가이드 페이지끼리 동일).
+  스타일은 `page.css`(인라인 `<style>` 없음).
 - **다른 앱의 코스 가이드** (2026-12): 허브 `gpx-from-apps.html` + 서비스별 `*-to-apple-watch.html`
   (Strava, Komoot, Garmin Connect, Suunto, AllTrails, gpx.studio는 한/영, 램블러는 한국어만).
   내보내기 단계·유료 조건은 각 서비스 공식 도움말에서 확인한 것만 쓰고 '출처'에 링크한다. 메뉴명은 도움말 표기 그대로(한국어 도움말이 없으면 영어).
@@ -49,16 +50,20 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 
 ## 디자인 시스템
 
-### CSS 변수 (다크 테마)
+### CSS 변수 (밝은 테마, `home.css`·`page.css` 공통)
 
 ```css
---primary: #FF5722       /* Deep Orange - CTA, 강조 */
---primary-dark: #E64A19  /* 호버 상태 */
---dark: #1A1A1A          /* 다크 배경 */
---darker: #0D0D0D        /* 메인 배경 */
---light: #FAFAFA         /* 텍스트 */
---gray: #888888          /* 보조 텍스트 */
+--primary: #FF5722       /* Deep Orange - 강조 */
+--primary-dark: #E64A19  /* 호버·본문 링크 */
+--ink: #111114           /* 본문 글자, 검은 버튼 */
+--ink-2: #5B5C63         /* 보조 글자 */
+--ink-3: #8B8C93         /* 흐린 글자 */
+--line: rgba(17,17,20,.08)
+--soft: #F5F5F7          /* 회색 카드 */
+--peach-1/2              /* CTA·강조 상자 */
 ```
+
+- 다크 변수(`--darker`·`--light`·`--gray`)는 메인의 `.dark-band`(코스 여정) 안에서만 쓴다.
 
 ### 메인 페이지 (index, 2026-12 Bevel 참고 개편)
 
@@ -76,7 +81,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 - **등장 효과**: `.reveal-up`, `.rcard`, `.panel`, `.step`에 JS가 `.reveal`을 붙여 페이드업.
 - `prefers-reduced-motion`이면 움직임을 끄고 코스 여정은 카드 전체 목록으로 보여준다.
 - 한/영 마크업은 같은 구조. 문구만 다르니 한쪽을 고치면 다른 쪽도 같이 고친다.
-- 다른 페이지(지원·개인정보·가이드)는 아직 기존 다크 테마다.
+- 지원·개인정보·가이드는 `page.css`: 같은 알약 내비(`.topbar`)·푸터(`.footer-content`), 760px 본문, 회색 카드(`.fact`·`.steps`·`.card`·`.faq-item`), 피치색 CTA.
 
 ### 레이아웃
 
@@ -95,13 +100,13 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 한국어(ko)가 기본, 영어(en)는 `en/` 폴더에 같은 구조로 존재한다 (앱 0.3.7부터 영어 UI 지원).
 
 - **두 언어 동시 수정 원칙**: 문구·기능 카드·FAQ·스타일·헤더/푸터를 바꿀 때는 한국어 페이지와 `en/` 페이지를 반드시 함께 수정한다.
-  CSS(`<style>`)와 HTML 구조·클래스·ID는 두 언어가 동일해야 한다.
+  HTML 구조·클래스·ID는 두 언어가 동일해야 한다.
 - **영어 용어**: 앱의 영어 UI 표기를 따른다 (Courses, Records, Settings, Free Run, Navigation, Map, Elevation, Stats, Laps,
   Controls, Backtrack, Sunset warning, Auto-Pause, Target Pace, Companion Mode, Live Tracking, Mark Lap, Run Assist,
   GPS Mode: High Accuracy / Balanced / Battery Saver, Apple Health).
-- **경로**: `en/` 페이지는 `../assets/...`, `../home.css`, `../motion.css`, `../motion.js`를 쓰고, 영어 페이지끼리는 같은 폴더 상대 경로(`privacy.html`)로 연결한다.
+- **경로**: `en/` 페이지는 `../assets/...`, `../home.css`, `../page.css`(가이드는 `../../page.css`), `../motion.css`, `../motion.js`를 쓰고, 영어 페이지끼리는 같은 폴더 상대 경로(`privacy.html`)로 연결한다.
 - **언어 전환**: 모든 페이지 헤더의 `.lang-switch`("한국어 | English")가 상대 언어의 같은 페이지로 연결된다.
-  `.nav-links`는 768px 이하에서 숨겨지므로 `.lang-switch`는 `.nav-links` 밖(`.nav-right` 안)에 둔다.
+  `.nav-links`는 768px 이하에서 숨겨지므로 `.lang-switch`는 `.nav-links` 밖(`.topbar nav` 바로 안)에 둔다.
 - **hreflang**: 6개 페이지 모두 `<link rel="alternate" hreflang="ko|en|x-default">`를 절대 URL
   (`https://shine-codestove.github.io/nwbw-site/...`)로 가진다. x-default는 한국어 페이지. 새 페이지 추가 시 함께 넣는다.
 - **App Store 링크**: 한국어 페이지는 `apps.apple.com/kr/...`, 영어 페이지는 `https://apps.apple.com/us/app/nwbw/id6758130832`.
@@ -110,7 +115,7 @@ GitHub Pages로 배포되는 정적 HTML/CSS 사이트.
 
 ## 작업 시 유의사항
 
-- 메인(index 한/영)은 `home.css`를 쓰고, 지원·개인정보·가이드 페이지는 CSS가 `<style>` 태그로 인라인 포함됨
-- 스타일 변경 시 각 파일의 공통 부분(헤더, 푸터, 색상 변수 등)을 모두 동기화해야 함
+- 메인(index 한/영)은 `home.css`, 지원·개인정보·가이드는 `page.css`. 인라인 `<style>`은 쓰지 않는다.
+- 헤더(알약 내비)·푸터 마크업은 모든 페이지가 같으니 바꿀 때 전부 동기화한다. 색상 변수를 바꾸면 `home.css`·`page.css` 둘 다 고친다.
 - 동적 기능은 `motion.js`처럼 별도 JS 파일로 추가 (한/영 공용이면 `<html lang>`으로 문구 분기)
 - 각 페이지 간 네비게이션은 상대 경로(`privacy.html`, `support.html`) 사용 (같은 언어 폴더 안에서)
